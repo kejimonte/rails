@@ -1,4 +1,9 @@
 # README
+## リポジトリをforkする
+カリキュラムの都合上直接cloneを行うのではなく必ずご自身のアカウントにforkしてからcloneを行うようにしてください
+
+[![Image from Gyazo](https://t.gyazo.com/teams/startup-technology/de1385ab0a922e05bb55949f8a0e8ee8.gif)](https://startup-technology.gyazo.com/de1385ab0a922e05bb55949f8a0e8ee8)
+
 
 ## プロジェクトのセットアップ手順
 Dockerを使った環境準備(イメージのビルド)からDockerコンテナの終了までを行った後再度

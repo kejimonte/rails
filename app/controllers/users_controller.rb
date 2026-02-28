@@ -9,7 +9,7 @@ class UsersController < ApplicationController
       session[:user_id] = @sign_up_form.user.id
       redirect_to posts_path, success: 'サインアップしました'
     else
-      flash.now[:danger] = 'サインアップに失敗しました'
+      flash.now[:danger] = 'GitHubに存在するユーザー名しか登録できません'
       render :new
     end
   end

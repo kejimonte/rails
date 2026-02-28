@@ -5,12 +5,12 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <form class="d-flex">
-        <input class="form-control me-2" type="search" placeholder="投稿">
-        <input class="form-control me-2" type="search" placeholder="コメント">
-        <input class="form-control me-2" type="search" placeholder="ユーザー">
-        <button class="btn btn-outline-success" type="submit">Search</button>
-      </form>
+      <%= form_with url: posts_path, method: :get, local: true, class: "d-flex" do |f| %>
+        <%= f.search_field :post, id: "search_field_of_post", class: "form-control me-2", placeholder: "投稿" %>
+        <%= f.search_field :comment, id: "search_field_of_comment", class: "form-control me-2", placeholder: "コメント" %>
+        <%= f.search_field :user, id: "search_field_of_user", class: "form-control me-2", placeholder: "ユーザー" %>
+        <%= f.submit "Search", class: "btn btn-outline-success" %>
+      <% end %>
       <ul class="navbar-nav mb-2 mb-lg-0 ms-auto">
         <% if current_user.present? %>
           <li class="nav-item">

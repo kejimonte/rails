@@ -2,6 +2,13 @@
   <div>
     <div><%= link_to post.title, post_path(post) %></div>
     posted by <%= post.user.name %>
+    <div class="mt-1">
+      <% post.tags.each do |tag| %>
+        <%= link_to tag.name,
+                    posts_path(tag: tag.name),
+                    class: "badge bg-secondary me-1" %>
+      <% end %>
+    </div>
   </div>
   <div class="d-flex">
     <div class="ms-auto">

@@ -9,5 +9,10 @@
     <%= f.text_area :body, class: 'form-control', rows: 5 %>
   </div>
 
+  <div class="mb-3">
+    <%= f.label :tag_names, "タグ" %>
+    <%= f.text_field :tag_names, value: @post.tags.map(&:name).join(",") %>
+  </div>
+
   <%= f.submit class: 'btn btn-primary'  %>
 <% end %>

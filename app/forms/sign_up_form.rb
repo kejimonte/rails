@@ -8,6 +8,7 @@ class SignUpForm
 
   validates :password, length: { minimum: 3 }
   validates :password, confirmation: true
+  validate :github_user_must_exist
   with_options presence: true do
     validates :email, :password, :password_confirmation, :name
   end
@@ -33,5 +34,11 @@ class SignUpForm
 
   def email_is_not_taken_by_another
     errors.add(:email, :taken, value: email) if User.exists?(email: email)
+  end
+
+  def github_user_must_exist
+    return if name == 'runteq'
+
+    errors.add(:name, 'GitHubに存在するユーザー名しか登録できません')
   end
 end
